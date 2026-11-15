@@ -10,3 +10,4 @@
 <!-- LOVABLE:END -->
 
 - Keep scroll-linked presentation on the existing Motion/CSS stack, with a static reduced-motion layout; this preserves performance and access to every section.
+- Keep the experimental visual journey in its own /demo route with scoped styles; this lets users try the narrative without replacing the published homepage.
