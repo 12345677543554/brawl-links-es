@@ -26,6 +26,7 @@ import { StreamerStory } from "@/components/StreamerStory";
 import { GamingParticles } from "@/components/GamingParticles";
 import { ScrollScenes } from "@/components/ScrollScenes";
 import { ExtraSections } from "@/components/ExtraSections";
+import { Button } from "@/components/ui/button";
 
 // Edita estas listas para actualizar enlaces, vídeos y datos del creador.
 const SOCIAL_LINKS = {
@@ -309,7 +310,7 @@ function Index() {
       <Decor />
       <nav className="top-nav" aria-label="Navegación principal">
         <a href="#inicio" className="nav-brand"><span className="nav-brand__mark">G</span><b>GAMETUIN</b></a>
-        <div className="top-nav__links"><a href="#contenido">Vídeos</a><a href="#brawl-stars">Brawl Stars</a></div>
+        <div className="top-nav__links"><a href="#contenido">Vídeos</a><a href="#brawl-stars">Brawl Stars</a><Button asChild variant="ghost" size="sm"><Link to="/demo">Demo visual <Sparkles /></Link></Button></div>
         <a href={SOCIAL_LINKS.youtube} target="_blank" rel="noopener noreferrer" className="mini-cta"><YoutubeIcon className="h-4 w-4" /> YouTube</a>
       </nav>
 
@@ -325,6 +326,7 @@ function Index() {
           <div className="profile-actions">
             <a href={SOCIAL_LINKS.youtube} target="_blank" rel="noopener noreferrer" className="action-primary"><YoutubeIcon /> Ver YouTube</a>
             <a href={SOCIAL_LINKS.tiktok} target="_blank" rel="noopener noreferrer" className="action-secondary"><TikTokIcon /> @izan29096</a>
+            <Button asChild variant="outline"><Link to="/demo"><Sparkles /> Demo visual</Link></Button>
           </div>
         </motion.div></motion.div>
       </div>

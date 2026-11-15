@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AvisoLegalRouteImport } from './routes/aviso-legal'
+import { Route as DemoRouteImport } from './routes/demo'
 import { Route as PoliticaDePrivacidadRouteImport } from './routes/politica-de-privacidad'
 
 const IndexRoute = IndexRouteImport.update({
@@ -23,6 +24,11 @@ const AvisoLegalRoute = AvisoLegalRouteImport.update({
   path: '/aviso-legal',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DemoRoute = DemoRouteImport.update({
+  id: '/demo',
+  path: '/demo',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PoliticaDePrivacidadRoute = PoliticaDePrivacidadRouteImport.update({
   id: '/politica-de-privacidad',
   path: '/politica-de-privacidad',
@@ -32,30 +38,34 @@ const PoliticaDePrivacidadRoute = PoliticaDePrivacidadRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/aviso-legal': typeof AvisoLegalRoute
+  '/demo': typeof DemoRoute
   '/politica-de-privacidad': typeof PoliticaDePrivacidadRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/aviso-legal': typeof AvisoLegalRoute
+  '/demo': typeof DemoRoute
   '/politica-de-privacidad': typeof PoliticaDePrivacidadRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/aviso-legal': typeof AvisoLegalRoute
+  '/demo': typeof DemoRoute
   '/politica-de-privacidad': typeof PoliticaDePrivacidadRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/aviso-legal' | '/politica-de-privacidad'
+  fullPaths: '/' | '/aviso-legal' | '/demo' | '/politica-de-privacidad'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/aviso-legal' | '/politica-de-privacidad'
-  id: '__root__' | '/' | '/aviso-legal' | '/politica-de-privacidad'
+  to: '/' | '/aviso-legal' | '/demo' | '/politica-de-privacidad'
+  id: '__root__' | '/' | '/aviso-legal' | '/demo' | '/politica-de-privacidad'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AvisoLegalRoute: typeof AvisoLegalRoute
+  DemoRoute: typeof DemoRoute
   PoliticaDePrivacidadRoute: typeof PoliticaDePrivacidadRoute
 }
 
@@ -75,6 +85,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AvisoLegalRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/demo': {
+      id: '/demo'
+      path: '/demo'
+      fullPath: '/demo'
+      preLoaderRoute: typeof DemoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/politica-de-privacidad': {
       id: '/politica-de-privacidad'
       path: '/politica-de-privacidad'
@@ -88,6 +105,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AvisoLegalRoute: AvisoLegalRoute,
+  DemoRoute: DemoRoute,
   PoliticaDePrivacidadRoute: PoliticaDePrivacidadRoute,
 }
 export const routeTree = rootRouteImport
