@@ -326,6 +326,7 @@ function Index() {
           <div className="profile-actions">
             <a href={SOCIAL_LINKS.youtube} target="_blank" rel="noopener noreferrer" className="action-primary"><YoutubeIcon /> Ver YouTube</a>
             <a href={SOCIAL_LINKS.tiktok} target="_blank" rel="noopener noreferrer" className="action-secondary"><TikTokIcon /> @izan29096</a>
+            <Button asChild variant="outline"><Link to="/demo"><Sparkles /> Demo visual</Link></Button>
           </div>
         </motion.div></motion.div>
       </div>
