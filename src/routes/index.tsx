@@ -1,7 +1,7 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { animate, motion, useInView, useReducedMotion, useScroll, useTransform, type MotionValue } from "motion/react";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { ArrowUpRight, CalendarDays, Check, ChevronRight, Gamepad2, Play, Sparkles, Trophy } from "lucide-react";
+import { ArrowUpRight, CalendarDays, Check, ChevronDown, ChevronRight, Gamepad2, Play, Sparkles, Trophy } from "lucide-react";
 import gametuinAvatar from "@/assets/gametuin-avatar.png";
 import bgTexture from "@/assets/bg-texture.png";
 import nori from "@/assets/brawl/nori-official.png.asset.json";
@@ -26,6 +26,7 @@ import { StreamerStory } from "@/components/StreamerStory";
 import { GamingParticles } from "@/components/GamingParticles";
 import { ScrollScenes } from "@/components/ScrollScenes";
 import { ExtraSections } from "@/components/ExtraSections";
+import { AmbientLight, BrawlerShowcase, ModesSection, NewsSection, PremiumInteractions } from "@/components/PremiumSections";
 import { Button } from "@/components/ui/button";
 
 // Edita estas listas para actualizar enlaces, vídeos y datos del creador.
@@ -159,7 +160,7 @@ function BrawlUniverse() {
   const headOpacity = useTransform(p, [0, .06, .3, .4], [0, 1, 1, 0]);
   const headY = useTransform(p, [0, .4], [30, -60]);
   const head2Opacity = useTransform(p, [.42, .5, .88, .96], [0, 1, 1, 0]);
-  return <section ref={ref} className="universe" aria-label="El universo de Brawl Stars">
+  return <section id="universo" ref={ref} className="universe" aria-label="El universo de Brawl Stars">
     <div className="universe__sticky">
       <motion.div className="universe__head" style={{ opacity: headOpacity, y: headY }}><p className="section-kicker">Entra en la arena</p><ScrollTitle text="El universo de Brawl Stars" /><p>Brawlers, gadgets y modos de juego: todo lo que hace especial al juego que protagoniza mi contenido.</p></motion.div>
       <motion.div className="universe__head" style={{ opacity: head2Opacity }}><p className="section-kicker">Modos de juego</p><ScrollTitle text="Cada partida, una historia" /></motion.div>
@@ -301,16 +302,17 @@ function Index() {
   const copyY = useTransform(hp, [0, 1], [0, -80]);
   const heroClip = useTransform(hp, [.3, 1], ["inset(0% 0% 0% 0% round 0px)", "inset(6% 4% 10% 4% round 48px)"]);
   return <main className="site-shell">
+    <PremiumInteractions />
     <ScrollProgress />
     <SectionDots />
-    <div className="arena-bg" aria-hidden="true"><div className="arena-bg__stars" /><div className="arena-bg__floor" /><span className="arena-bg__shape">★</span><span className="arena-bg__shape">✦</span><span className="arena-bg__shape">◆</span><GamingParticles /></div>
+    <div className="arena-bg" aria-hidden="true"><AmbientLight /><div className="arena-bg__stars" /><div className="arena-bg__floor" /><span className="arena-bg__shape">★</span><span className="arena-bg__shape">✦</span><span className="arena-bg__shape">◆</span><GamingParticles /></div>
     <div className="page-loader" aria-hidden="true"><div className="loader-mark"><Gamepad2 /></div></div>
     <motion.section ref={heroRef} className="profile-hero" style={{ clipPath: heroClip }}>
       <motion.div className="profile-hero__texture" style={{ backgroundImage: `url(${bgTexture})`, y: texY, scale: texScale }} />
       <Decor />
       <nav className="top-nav" aria-label="Navegación principal">
         <a href="#inicio" className="nav-brand"><span className="nav-brand__mark">G</span><b>GAMETUIN</b></a>
-        <div className="top-nav__links"><a href="#contenido">Vídeos</a><a href="#brawl-stars">Brawl Stars</a><Button asChild variant="ghost" size="sm"><Link to="/demo">Demo visual <Sparkles /></Link></Button></div>
+        <div className="top-nav__links"><a href="#brawlers">Brawlers</a><a href="#modos">Modos</a><a href="#novedades">Novedades</a><a href="#contenido">Vídeos</a><Button asChild variant="ghost" size="sm"><Link to="/demo">Demo visual <Sparkles /></Link></Button></div>
         <a href={SOCIAL_LINKS.youtube} target="_blank" rel="noopener noreferrer" className="mini-cta"><YoutubeIcon className="h-4 w-4" /> YouTube</a>
       </nav>
 
@@ -318,7 +320,7 @@ function Index() {
         <motion.div initial={{ opacity: 0, scale: .88 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: .55 }} className="profile-avatar-wrap"><motion.div style={{ scale: avatarScale, y: avatarY, opacity: avatarOp }} className="profile-avatar-motion">
           <div className="profile-avatar-burst" /><img src={gametuinAvatar} alt="Avatar de GAMETUIN" className="profile-avatar" />
           <span className="online-dot" aria-label="Perfil activo" />
-        </motion.div></motion.div>
+        </motion.div><span className="profile-avatar-caption">NORI · LEÓN · CORDELIUS</span></motion.div>
         <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .55, delay: .08 }} className="profile-copy"><motion.div style={{ y: copyY }}>
           <div className="profile-name"><h1 aria-label="GAMETUIN">{"GAMETUIN".split("").map((c, i) => <HeroLetter key={i} ch={c} i={i} n={8} p={hp} />)}</h1><span className="verified" title="Creador verificado"><Check /></span></div>
           <p className="profile-role"><Gamepad2 /> Creador de contenido de Brawl Stars</p>
@@ -330,12 +332,15 @@ function Index() {
           </div>
         </motion.div></motion.div>
       </div>
+      <a className="hero-scroll-cue" href="#universo"><span>Desliza para explorar</span><ChevronDown /></a>
       <div className="hero-strip"><span><Trophy /> BRAWLERS</span><span><Play /> VÍDEOS</span><span><Sparkles /> JUGADAS</span></div>
     </motion.section>
 
     <BrawlUniverse />
 
     <ScrollScenes />
+
+    <BrawlerShowcase />
 
     <section className="content-band platforms-section">
       <div className="section-inner">
@@ -360,6 +365,8 @@ function Index() {
       </div>
     </section>
 
+    <NewsSection videos={LATEST_CONTENT} />
+
     <section id="brawl-stars" className="brawl-section">
       <Decor />
       <div className="section-inner">
@@ -369,6 +376,8 @@ function Index() {
         <div className="featured-callout"><span className="featured-callout__icon"><Play /></span><div><p className="section-kicker">Vídeos destacados</p><h3>Las mejores partidas estarán aquí</h3><p>Añade tus enlaces reales para convertir esta zona en tu escaparate de contenido.</p></div><a href={SOCIAL_LINKS.youtube} target="_blank" rel="noopener noreferrer">Ver canal <ArrowUpRight /></a></div>
       </div>
     </section>
+
+    <ModesSection />
 
     <ExtraSections youtube={SOCIAL_LINKS.youtube} tiktok={SOCIAL_LINKS.tiktok} />
 

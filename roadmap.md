@@ -9,3 +9,9 @@
 - [x] Añadir «Mi historia como streamer» entre cifras y vídeos destacados, con animaciones de entrada y progreso lateral.
 - [x] Mejorar animaciones existentes de cifras, títulos, modos, galería y fondo; respetar móvil y movimiento reducido.
 - [x] Verificar la página en ordenador y móvil.
+
+## Renovación premium
+- [x] Renovar portada, navegación, tarjetas, tipografía y fondos sin perder contenido ni enlaces.
+- [x] Añadir brawlers interactivos, novedades reales/pendientes y modos de juego.
+- [x] Ampliar scroll cinematográfico, parallax, microinteracciones y transiciones con alternativa estática.
+- [x] Verificar ordenador, móvil, interacciones, enlaces y movimiento reducido.
